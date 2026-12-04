@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="scripts.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="./imagenes/logo cose con yami.png" type="image/x-icon">
+    <title>Buscador - Guía rápida de proyectos</title>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+
+            <div class="imagenLogo">
+            <a href="https://coseconyami.com/"><img class="header-logo" src="./imagenes/logo cose con yami2.png"></a>
+
+</div>
+            <!-- BIENVENIDA E INFO -->
+            <div class="header-layout">
+
+
+                <div class="tituloBienvenida">
+
+                    <h2 class="vacio"></h2>
+
+                </div>
+
+                <div class="derecha">
+
+                    <div class="header-info">
+                        
+                        <h2 class="header-subtitle">Bienvenidas al buscador de proyectos de la Academia!!</h2>
+                        <!--<h1 class="header1">Academia de Indumentaria</h1>-->
+
+                        <p class="disclaimer">
+                            La información más detallada de telas y técnicas de cada proyecto está en la clase ADELANTO
+                            GRATIS de ese proyecto, dentro de la Academia. Esto es solo una guía rápida. Podés elegir la
+                            clasificación que quieras: con que elijas una sola ya te busca lo que necesitás.
+                        </p>
+                        <p class="login-note">
+                            🔗 <strong>Tocá la foto de un proyecto</strong> para ir a su primera clase. Para que te
+                            abra,
+                            tenés que haber iniciado sesión en la Academia en este mismo navegador. Si no, te va a
+                            mandar a
+                            la página de inicio.
+                        </p>
+
+                    </div>
+
+                    <!-- FILTROS -->
+                    <div class="filter-panel">
+                        <div class="filter-group">
+                            <label for="searchGeneral">Búsqueda General</label>
+                            <input type="text" id="searchGeneral" class="input-control"
+                                placeholder="Buscar por palabra clave..." oninput="filterProjects()">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="numFilter">N° de Proyecto</label>
+                            <select id="numFilter" class="input-control" onchange="filterProjects()">
+                                <option value="">Todos los proyectos (#1 al #103)</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="garmentFilter">Tipo de Prenda</label>
+                            <select id="garmentFilter" class="input-control" onchange="filterProjects()">
+                                <option value="">Todas las prendas</option>
+                                <option value="Pantalones">Pantalones</option>
+                                <option value="Blusas">Blusas</option>
+                                <option value="Camisas">Camisas</option>
+                                <option value="Remeras">Remeras</option>
+                                <option value="Vestidos">Vestidos</option>
+                                <option value="Abrigos">Abrigos</option>
+                                <option value="Chalecos">Chalecos</option>
+                                <option value="Deportivo">Deportivo</option>
+                                <option value="Faldas">Faldas</option>
+                                <option value="Enterizos">Enterizos</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="levelFilter">Nivel de Dificultad</label>
+                            <select id="levelFilter" class="input-control" onchange="filterProjects()">
+                                <option value="">Todos los niveles</option>
+                                <option value="Básico">Básico</option>
+                                <option value="Intermedio">Intermedio</option>
+                                <option value="Avanzado">Avanzado</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="fabricFilter">Tipo de Tela</label>
+                            <select id="fabricFilter" class="input-control" onchange="filterProjects()">
+                                <option value="">Todas las telas</option>
+                                <optgroup label="De punto">
+                                    <option value="De punto">De punto (todas)</option>
+                                    <option value="De punto|De remeras">De remeras</option>
+                                    <option value="De punto|Intermedia">Intermedia</option>
+                                    <option value="De punto|Abrigada">Abrigada</option>
+                                    <option value="De punto|Con cuerpo">Con cuerpo</option>
+                                    <option value="De punto|Friza">Friza</option>
+                                    <option value="De punto|Stretch/Lycra">Stretch / Lycra</option>
+                                </optgroup>
+                                <optgroup label="Plana">
+                                    <option value="Plana">Plana (todas)</option>
+                                    <option value="Plana|Liviana">Liviana</option>
+                                    <option value="Plana|Intermedia">Intermedia</option>
+                                    <option value="Plana|Abrigada">Abrigada</option>
+                                    <option value="Plana|Con cuerpo">Con cuerpo</option>
+                                    <option value="Plana|Rígida">Rígida</option>
+                                    <option value="Plana|Camisera">Camisera</option>
+                                    <option value="Plana|Impermeable">Impermeable</option>
+                                </optgroup>
+                                <optgroup label="Otras">
+                                    <option value="trait:Matelassé">Matelassé</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="techFilter">Técnicas</label>
+                            <select id="techFilter" class="input-control" onchange="filterProjects()">
+                                <option value="">Todas las técnicas</option>
+                                <optgroup label="Cuellos">
+                                    <option value="Cuellos: Redondo">Redondo</option>
+                                    <option value="Cuellos: En V">En V</option>
+                                    <option value="Cuellos: Camisero">Camisero</option>
+                                    <option value="Cuellos: Polera">Polera</option>
+                                    <option value="Cuellos: Solapa">Solapa</option>
+                                    <option value="Cuellos: Alto">Alto</option>
+                                    <option value="Cuellos: Militar">Militar</option>
+                                    <option value="Cuellos: Capucha">Capucha</option>
+                                </optgroup>
+                                <optgroup label="Escotes (sin cuello armado)">
+                                    <option value="Escotes: En V">En V</option>
+                                    <option value="Escotes: Cuadrado">Cuadrado</option>
+                                    <option value="Escotes: Con cruce">Con cruce</option>
+                                    <option value="Escotes: Con ribb">Con ribb</option>
+                                    <option value="Escotes: Con bies">Con bies</option>
+                                </optgroup>
+                                <optgroup label="Mangas">
+                                    <option value="Mangas: Capullo">Capullo</option>
+                                    <option value="Mangas: Con frunce">Con frunce</option>
+                                    <option value="Mangas: Acampanada">Acampanada</option>
+                                    <option value="Mangas: Obispo">Obispo</option>
+                                    <option value="Mangas: Ranglán">Ranglán</option>
+                                </optgroup>
+                                <optgroup label="Bolsillos">
+                                    <option value="Bolsillos: Interno">Interno</option>
+                                    <option value="Bolsillos: Externo">Externo</option>
+                                    <option value="Bolsillos: Con tapa">Con tapa</option>
+                                    <option value="Bolsillos: Con cierre">Con cierre</option>
+                                    <option value="Bolsillos: Ojal">Ojal</option>
+                                    <option value="Bolsillos: Cargo">Cargo</option>
+                                </optgroup>
+                                <optgroup label="Cierres y aberturas">
+                                    <option value="Cierres y aberturas: Cierre">Cierre</option>
+                                    <option value="Cierres y aberturas: Cierre invisible">Cierre invisible</option>
+                                    <option value="Cierres y aberturas: Cierre desmontable">Cierre desmontable</option>
+                                    <option value="Cierres y aberturas: Botón y ojal">Botón y ojal</option>
+                                    <option value="Cierres y aberturas: Tajo">Tajo</option>
+                                </optgroup>
+                                <optgroup label="Pinzas y entalle">
+                                    <option value="Pinzas y entalle: Pinzas de busto">Pinzas de busto</option>
+                                    <option value="Pinzas y entalle: Recorte y pinzas">Recorte y pinzas</option>
+                                    <option value="Pinzas y entalle: Entalle">Entalle</option>
+                                </optgroup>
+                                <optgroup label="Volados y frunces">
+                                    <option value="Volados y frunces: Volado recto">Volado recto</option>
+                                    <option value="Volados y frunces: Volado acampanado">Volado acampanado</option>
+                                    <option value="Volados y frunces: Caracol">Caracol</option>
+                                    <option value="Volados y frunces: Frunce">Frunce</option>
+                                </optgroup>
+                                <optgroup label="Canesú y recortes">
+                                    <option value="Canesú y recortes: Canesú simple">Canesú simple</option>
+                                    <option value="Canesú y recortes: Canesú doble">Canesú doble</option>
+                                    <option value="Canesú y recortes: Recorte vertical">Recorte vertical</option>
+                                    <option value="Canesú y recortes: Recorte diagonal">Recorte diagonal</option>
+                                    <option value="Canesú y recortes: Recorte central">Recorte central</option>
+                                </optgroup>
+                                <optgroup label="Forrería">
+                                    <option value="Forrería: Forrería completa">Forrería completa</option>
+                                    <option value="Forrería: Busto forrado">Busto forrado</option>
+                                </optgroup>
+                                <optgroup label="Cinturas">
+                                    <option value="Cinturas: Elástico en cintura">Elástico en cintura</option>
+                                    <option value="Cinturas: Pretina">Pretina</option>
+                                </optgroup>
+                                <optgroup label="Terminaciones en punto">
+                                    <option value="Terminaciones en punto: Ribb">Ribb</option>
+                                    <option value="Terminaciones en punto: Aguja doble">Aguja doble</option>
+                                    <option value="Terminaciones en punto: Costura stretch">Costura stretch</option>
+                                    <option value="Terminaciones en punto: Terminaciones en tela de punto">Terminación
+                                        genérica</option>
+                                </optgroup>
+                                <optgroup label="Terminaciones para tela plana">
+                                    <option value="Terminaciones para tela plana: Vista interna">Vista interna</option>
+                                    <option value="Terminaciones para tela plana: Entretela">Entretela</option>
+                                    <option value="Terminaciones para tela plana: Bies">Bies</option>
+                                </optgroup>
+                                <optgroup label="Moldería especial">
+                                    <option value="Moldería especial: Asimétrica">Asimétrica</option>
+                                    <option value="Moldería especial: Evasé">Evasé</option>
+                                    <option value="Moldería especial: Oversize">Oversize</option>
+                                    <option value="Moldería especial: Prenda enteriza">Prenda enteriza</option>
+                                    <option value="Moldería especial: Acampanada">Acampanada</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <button class="btn-reset" onclick="resetFilters()">🌸 Limpiar Filtros 🌸</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+
+        <!-- CONTEO DE PROYECTOS -->
+        <div class="stats-bar">
+            <span id="resultsCount">Cargando 103 proyectos...</span>
+        </div>
+
+        <!-- TARJETAS -->
+        <div class="projects-grid" id="projectsGrid"></div>
+
+        <footer class="site-footer">
+            <p class="footer-brand">Academia de Indumentaria — Cose con Yami</p>
+            <div class="footer-links">
+
+                <!-- RRSS ORIGINALES 
+                <a href="https://instagram.com/coseconyami" target="_blank" rel="noopener">@coseconyami</a>
+                <span class="footer-sep">·</span>
+                <a href="mailto:coseconyami@gmail.com">coseconyami@gmail.com</a>
+                <span class="footer-sep">·</span>
+                <a href="https://www.coseconyami.com" target="_blank" rel="noopener">www.coseconyami.com</a>
+                -->
+
+                 <ul>
+                <li> <a href="https://instagram.com/coseconyami" target="_blank"><img class="rs" src="./imagenes/icono instagram.png" alt="Instagram"></a></li>
+                <li> <a href="mailto:coseconyami@gmail.com"> <img class="rs" src="./imagenes/icono mail.png" alt="mAIL"></a></li>
+                <li><a href="https://www.facebook.com/Coseconyami-103077594750521"><img class="rs" src="./imagenes/icono FB cose con yami.png" alt="facebook"></a></li>
+            </ul>
+            </div>
+        </footer>
+    </div>
+
+
+</body>
+
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public"
+    data-netlify-site-id="1b5bd0c2-9957-4796-85eb-058657183189" data-app-host="app.netlify.com"
+    data-account-tier="free"></script>
