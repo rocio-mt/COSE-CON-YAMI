@@ -104,12 +104,16 @@ header {
     padding: 30px;
 }
 
-
+.imagenLogo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 .header-logo {
     top: 16px;
     left: 16px;
     width: auto;
-    height: 150px;
+    height: 120px;
 
 }
 
